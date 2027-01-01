@@ -73,7 +73,10 @@ def generate_report(before: dict, after: dict, df: pd.DataFrame, invalid: dict,
             lines += ["> ملاحظة: الإحصائيات تشمل القيم المعوَّضة.", ""]
 
     lines += ["## القيم الأكثر تكراراً", ""]
-    for col, counts in summarize_categorical(df).items():
+    categorical = summarize_categorical(df)
+    if not categorical:
+        lines += ["لا توجد قيم متكررة.", ""]
+    for col, counts in categorical.items():
         lines += [f"### {col}", ""]
         lines += _table(["القيمة", "التكرار"], list(counts.items()))
 
